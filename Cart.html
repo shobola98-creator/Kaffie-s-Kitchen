@@ -1,0 +1,19 @@
+ <head>
+    <link rel="stylesheet" href="Style.css">
+  </head>
+<h1>Your Cart</h1>
+
+<div id="cartItems"></div>
+
+<a href="checkout.html">Proceed to Checkout</a>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let output = "";
+
+cart.forEach(item => {
+  output += `<p>${item.name} - ₦${item.price}</p>`;
+});
+
+document.getElementById("cartItems").innerHTML = output;
+</script>
